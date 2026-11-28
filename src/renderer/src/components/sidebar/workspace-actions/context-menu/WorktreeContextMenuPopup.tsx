@@ -11,6 +11,7 @@ import { cn } from '@/lib/class-names'
 import { WorktreeRowOpenInSubMenu } from '../open/WorktreeRowOpenInSubMenu'
 import { PerforceCopyUpMenuItem } from '../../../perforce-copies/PerforceCopyUpMenuItem'
 import { WorktreeDeveloperMenu } from '../open/WorktreeDeveloperMenu'
+import { WorktreePluginBadgeMenuItems } from '../../workspace-card/plugin-badges/WorktreePluginBadgeMenuItems'
 import { WorkspaceSleepMenuItems } from '../sleep/WorkspaceSleepMenuItems'
 import { WorkspaceVmLifecycleMenuItems } from '../sleep/WorkspaceVmLifecycleMenuItems'
 import { useTranslate } from '@/i18n/use-translate'
@@ -30,6 +31,7 @@ import {
 import { shouldRevealWorktreeDeveloperMenu } from './worktree-context-menu-policy'
 import { WorktreeHandToBotMenuItem } from '@/components/bots/hand-to-bot/WorktreeHandToBotMenuItem'
 
+/** Renders the workspace context menu popup from the model its container builds. */
 export function WorktreeContextMenuPopup({
   model,
   openedFromAgentRow
@@ -185,6 +187,7 @@ export function WorktreeContextMenuPopup({
                 disabled={isDeleting}
               />
               <PerforceCopyUpMenuItem worktree={worktree} disabled={isDeleting} />
+              <WorktreePluginBadgeMenuItems worktree={worktree} repo={repo} disabled={isDeleting} />
               <WorktreeCopySubMenu model={model} />
               <WorktreeLineageSubMenu model={model} />
               <WorktreeProjectGroupSubMenu model={model} />
