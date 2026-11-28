@@ -6,7 +6,7 @@ import {
 } from './plugin-extra-bundled-bootstrap'
 
 /** Integration-only (AGENTS.md): the launch bundle plus `extra-plugins/`. Startup imports this in
- *  place of the upstream coordinator so main-process-plugins stays under its line cap. */
+ *  place of the upstream coordinator (lazy-bundled-plugin-bootstrap.ts). */
 export class PluginBundledBootstrapCoordinator extends LaunchBundleCoordinator {
   constructor(options: ConstructorParameters<typeof LaunchBundleCoordinator>[0]) {
     const extraRoot = resolveExtraBundledPluginRoot({
