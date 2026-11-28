@@ -38,6 +38,11 @@ const WORKER_ENV_ALLOWLIST = [
   'LOCALAPPDATA',
   // The profile Orca runs from (a path, not a credential), so a worker's `orca` CLI reaches this app.
   'ORCA_USER_DATA_PATH',
+  // The user's TLS trust settings (paths and a flag, not credentials), so corporate CAs verify.
+  'NODE_EXTRA_CA_CERTS',
+  'NODE_USE_SYSTEM_CA',
+  'SSL_CERT_FILE',
+  'SSL_CERT_DIR',
   // Why: worker commands start desktop apps (e.g. from worktree badges), which need the
   // user's folders and display session. These name locations and carry no credentials.
   'PROGRAMDATA',
