@@ -3,6 +3,8 @@ import { parse } from 'yaml'
 import { escapeRegex } from '../../../shared/text/regex-escaping'
 import { LATEST_RELEASE_DOWNLOAD_URL, UPDATE_RELEASE_REPO } from '../update-release-repo'
 import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
+import { WINDOWS_ARM64_UPDATE_CHANNEL } from '../../../shared/updater/release-channel'
+import { isWindowsArm64 } from '../../windows-arm64'
 
 const RELEASES_DOWNLOAD_BASE = `https://github.com/${UPDATE_RELEASE_REPO}/releases/download`
 const RELEASE_ASSET_URL_RE = new RegExp(`^${escapeRegex(RELEASES_DOWNLOAD_BASE)}/`, 'i')
@@ -37,6 +39,9 @@ function getPlatformManifestName(): string {
   if (process.platform === 'linux') {
     // Match electron-updater getChannelFilePrefix(): non-x64 Linux appends -${arch}.
     return process.arch === 'x64' ? 'latest-linux.yml' : `latest-linux-${process.arch}.yml`
+  }
+  if (isWindowsArm64()) {
+    return `${WINDOWS_ARM64_UPDATE_CHANNEL}.yml`
   }
   return 'latest.yml'
 }
