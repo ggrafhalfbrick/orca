@@ -3,7 +3,7 @@ import {
   fetchLatestStableReleaseTag,
   fetchNewerReleaseTagsWithReadiness
 } from './updater-prerelease-feed'
-import { getReleaseDownloadUrl, pinForkReleaseFeed } from './updater-release-readiness'
+import { getReleaseDownloadUrl } from './updater-release-readiness'
 import { toDelayedUpdate } from './updater-release-delay'
 import { updateDelayDaysToMs } from '../../../shared/updater/update-delay'
 import { isMissingUpdateManifestFailure } from './updater-fallback'
@@ -232,9 +232,6 @@ export abstract class UpdaterReleaseFeed extends UpdaterInstallExecution {
         `[updater] release ${releaseDelay.heldRelease.tag} held by ${delayDays}-day update delay`
       )
       return 'not-available'
-    }
-    if (pinForkReleaseFeed(this.getAutoUpdater(), currentVersion, includePrerelease)) {
-      return 'ready'
     }
     const stableTag = await fetchLatestStableReleaseTag()
     if (!this.isActiveUpdateCheckAttempt(attemptId)) {

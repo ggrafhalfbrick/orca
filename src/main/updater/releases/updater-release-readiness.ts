@@ -1,13 +1,9 @@
 import { net } from 'electron'
 import { parse } from 'yaml'
 import { escapeRegex } from '../../../shared/text/regex-escaping'
-import { LATEST_RELEASE_DOWNLOAD_URL, UPDATE_RELEASE_REPO } from '../update-release-repo'
-import {
-  MAIN_RELEASE_REPO,
-  WINDOWS_ARM64_UPDATE_CHANNEL
-} from '../../../shared/updater/release-channel'
+import { UPDATE_RELEASE_REPO } from '../update-release-repo'
+import { WINDOWS_ARM64_UPDATE_CHANNEL } from '../../../shared/updater/release-channel'
 import { isWindowsArm64 } from '../../windows-arm64'
-import { getGenericUpdateFeedOptions } from '../updater-generic-feed-options'
 
 const RELEASES_DOWNLOAD_BASE = `https://github.com/${UPDATE_RELEASE_REPO}/releases/download`
 const RELEASE_ASSET_URL_RE = new RegExp(`^${escapeRegex(RELEASES_DOWNLOAD_BASE)}/`, 'i')
@@ -15,24 +11,6 @@ export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
   return `${RELEASES_DOWNLOAD_BASE}/${encodeURIComponent(tag)}`
-}
-
-/** Integration-only (AGENTS.md): fork release tags are prereleases, so the stable-tag lookup never
- *  resolves for them; a fork build follows its own repo's latest release instead. */
-export function pinForkReleaseFeed(
-  autoUpdater: { setFeedURL(options: ReturnType<typeof getGenericUpdateFeedOptions>): void },
-  currentVersion: string,
-  includePrerelease: boolean
-): boolean {
-  if (UPDATE_RELEASE_REPO === MAIN_RELEASE_REPO) {
-    return false
-  }
-  const url = LATEST_RELEASE_DOWNLOAD_URL
-  console.info(
-    `[updater] release feed fallback: current=${currentVersion} includePrerelease=${includePrerelease} → ${url}`
-  )
-  autoUpdater.setFeedURL(getGenericUpdateFeedOptions(url))
-  return true
 }
 
 function getPlatformManifestName(): string {
