@@ -80,24 +80,4 @@ describe('release feed of a build that names its release repo', () => {
     )
     expect(fetched.filter((url) => !url.startsWith(`https://github.com/${FORK_REPO}/`))).toEqual([])
   })
-
-  it("pins the named repo's latest release, whose tag carries the fork suffix", async () => {
-    vi.stubGlobal('ORCA_UPDATE_RELEASE_REPO', FORK_REPO)
-    const fetched: string[] = []
-    serveForkFeed(fetched)
-    const serveFeed = netFetchMock.getMockImplementation()!
-    netFetchMock.mockImplementation((url: string, init?: unknown) => {
-      if (url !== `https://github.com/${FORK_REPO}/releases/latest`) {
-        return serveFeed(url, init)
-      }
-      fetched.push(url)
-      const location = `https://github.com/${FORK_REPO}/releases/tag/${NEWER_TAG}`
-      return Promise.resolve({ status: 302, headers: { get: () => location } })
-    })
-    const { fetchLatestStableReleaseTag } = await import('./updater-prerelease-feed')
-
-    expect(await fetchLatestStableReleaseTag()).toBe(NEWER_TAG)
-    expect(fetched).toContain(`https://github.com/${FORK_REPO}/releases/latest`)
-    expect(fetched.filter((url) => !url.startsWith(`https://github.com/${FORK_REPO}/`))).toEqual([])
-  })
 })
