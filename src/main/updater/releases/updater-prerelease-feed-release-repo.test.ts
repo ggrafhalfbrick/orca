@@ -29,7 +29,8 @@ function serveForkFeed(fetched: string[]): void {
         entry(FORK_REPO, NEWER_TAG),
         entry(FORK_REPO, `v${CURRENT}`)
       ].join('')
-      return Promise.resolve({ ok: true, text: () => Promise.resolve(`<feed>${entries}</feed>`) })
+      // A real Response: the feed fetch streams the body like net.fetch's.
+      return Promise.resolve(new Response(`<feed>${entries}</feed>`))
     }
     if (url.endsWith('.yml')) {
       const manifest = `version: ${NEWER_TAG.slice(1)}\nfiles:\n  - url: orca-windows-setup.exe\n    sha512: test\npath: orca-windows-setup.exe`
