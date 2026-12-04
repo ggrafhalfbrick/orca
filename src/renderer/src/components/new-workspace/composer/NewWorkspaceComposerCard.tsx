@@ -109,7 +109,7 @@ export default function NewWorkspaceComposerCard(
   const branchNameInputId = React.useId()
   const projectDescriptionId = React.useId()
   const [sparseDraftState, setSparseDraftState] = React.useState<SparsePresetDraftState>('idle')
-  const { startsInExisting, sparseEditingActive: sparseHasUnsavedChanges, footerOverrides } =
+  const { startsInExisting, sparseHasUnsavedChanges, footerOverrides } =
     useComposerExistingWorkspace(props, sparseDraftState === 'unsaved')
   const [addRemoteHostMode, setAddRemoteHostMode] = React.useState<AddRemoteHostMode | null>(null)
   const [addWslDistro, setAddWslDistro] = React.useState<string>()

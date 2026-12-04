@@ -16,7 +16,7 @@ export function useComposerExistingWorkspace(
   sparseHasUnsavedChanges: boolean
 ): {
   startsInExisting: boolean
-  sparseEditingActive: boolean
+  sparseHasUnsavedChanges: boolean
   footerOverrides: Pick<ExistingWorkspaceProps, 'showCreateMultiple' | 'primaryActionLabel'>
 } {
   const t = useTranslate()
@@ -24,7 +24,7 @@ export function useComposerExistingWorkspace(
   return {
     startsInExisting,
     // Why: Advanced is left out for an existing workspace, so an unsaved preset there must not hold the form.
-    sparseEditingActive: sparseHasUnsavedChanges && !startsInExisting,
+    sparseHasUnsavedChanges: sparseHasUnsavedChanges && !startsInExisting,
     footerOverrides: {
       showCreateMultiple: props.showCreateMultiple && !startsInExisting,
       primaryActionLabel: startsInExisting
