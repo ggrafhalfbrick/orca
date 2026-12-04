@@ -13,7 +13,7 @@ type ExistingWorkspaceProps = Pick<
  */
 export function useComposerExistingWorkspace(
   props: ExistingWorkspaceProps,
-  sparseEditing: boolean
+  sparseHasUnsavedChanges: boolean
 ): {
   startsInExisting: boolean
   sparseEditingActive: boolean
@@ -23,8 +23,8 @@ export function useComposerExistingWorkspace(
   const startsInExisting = Boolean(props.startsInExistingWorkspace) && props.quickAgent !== null
   return {
     startsInExisting,
-    // Why: Advanced is left out for an existing workspace, so its preset editor must not hold the form.
-    sparseEditingActive: sparseEditing && !startsInExisting,
+    // Why: Advanced is left out for an existing workspace, so an unsaved preset there must not hold the form.
+    sparseEditingActive: sparseHasUnsavedChanges && !startsInExisting,
     footerOverrides: {
       showCreateMultiple: props.showCreateMultiple && !startsInExisting,
       primaryActionLabel: startsInExisting

@@ -23,10 +23,11 @@ type NewWorkspaceComposerAgentSectionProps = Pick<
   | 'onToggleAdvanced'
 > & {
   advancedLocked?: boolean
-  /** False when the card leaves out the Advanced panel the toggle opens. */
-  showAdvancedToggle?: boolean
   /** Rendered between the agent picker and Advanced, e.g. a prefilled agent prompt. */
   agentDraftSection?: React.ReactNode
+  /** False when the card leaves out the Advanced panel the toggle opens. */
+  showAdvancedToggle?: boolean
+  setupFailed?: boolean
   visibleQuickAgents: React.ComponentProps<typeof AgentCombobox>['agents']
   defaultTuiAgent: React.ComponentProps<typeof AgentCombobox>['defaultAgent']
   handleSetDefaultAgent: (
@@ -45,8 +46,9 @@ export function NewWorkspaceComposerAgentSection({
   onCreate,
   advancedOpen,
   advancedLocked = false,
-  showAdvancedToggle = true,
   agentDraftSection,
+  showAdvancedToggle = true,
+  setupFailed = false,
   onToggleAdvanced,
   defaultTuiAgent,
   handleSetDefaultAgent
@@ -99,7 +101,7 @@ export function NewWorkspaceComposerAgentSection({
       {agentDraftSection}
 
       {showAdvancedToggle ? (
-        <div className="!mb-2">
+        <div className="!mb-2 flex items-center gap-2">
           <Button
             type="button"
             variant="disclosure"
@@ -114,6 +116,12 @@ export function NewWorkspaceComposerAgentSection({
               className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')}
             />
           </Button>
+          {import.meta.env.DEV && !advancedOpen && setupFailed ? (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-destructive">
+              <span className="size-1.5 shrink-0 rounded-full bg-destructive" aria-hidden="true" />
+              {t('auto.components.NewWorkspaceComposerCard.setupFailedShort', 'Failed')}
+            </span>
+          ) : null}
         </div>
       ) : null}
     </>
