@@ -4525,7 +4525,6 @@
         "runInExistingWorkspaceHelp": "Opens an agent tab in this workspace instead of creating one.",
         "startInWorkspace": "Start in workspace",
         "manageHosts": "Manage hosts",
-        "manageHosts": "Manage hosts",
         "branch": "Branch",
         "branchAuto": "Auto",
         "addNote": "Add note",
