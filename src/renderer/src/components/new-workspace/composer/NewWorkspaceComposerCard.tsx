@@ -28,8 +28,7 @@ import { NewWorkspaceComposerAdvancedSection } from './NewWorkspaceComposerAdvan
 import { NewWorkspaceComposerAgentSection } from './NewWorkspaceComposerAgentSection'
 import { NewWorkspaceComposerAgentDraftSlot } from './NewWorkspaceComposerAgentDraftSlot'
 import { NewWorkspaceComposerFooter } from './NewWorkspaceComposerFooter'
-import { NewWorkspaceComposerNameSection } from './NewWorkspaceComposerNameSection'
-import { ComposerMemberBaseBranchesSection } from '../branch-selection/ComposerMemberBaseBranchesSection'
+import { NewWorkspaceComposerCreateFields } from './NewWorkspaceComposerCreateFields'
 import { NewWorkspaceComposerProjectSection } from './NewWorkspaceComposerProjectSection'
 import {
   EMPTY_EPHEMERAL_VM_RECIPES,
@@ -42,7 +41,6 @@ import { toastHostConnectFailure } from './new-workspace-composer-host-connect-f
 import { getSshStatusLabel } from './new-workspace-composer-ssh-status'
 import { useNewWorkspaceComposerFileDrop } from './use-new-workspace-composer-file-drop'
 import { useComposerFileDragOver } from './use-composer-file-drag-over'
-import { PerforceCopyComposerOption } from '../../perforce-copies/PerforceCopyComposerOption'
 import { useComposerExistingWorkspace } from './use-composer-existing-workspace'
 import { buildDefaultAgentSettingsUpdate } from '../../../../../shared/agent-launch/choices/default-agent-settings'
 
@@ -339,17 +337,11 @@ export default function NewWorkspaceComposerCard(
           selectedProjectName={selectedProjectName}
         />
         {startsInExisting ? null : (
-          <NewWorkspaceComposerNameSection {...props} onNamePlainEnter={handleNamePlainEnter} />
-        )}
-        {startsInExisting ? null : (
-          <PerforceCopyComposerOption repoId={props.repoId} hostId={selectedRepoExecutionHostId} />
-        )}
-        {startsInExisting ? null : (
-          <ComposerMemberBaseBranchesSection
-            key={selectedProjectId ?? selectedRepoProjectId ?? repoId}
+          <NewWorkspaceComposerCreateFields
+            {...props}
+            onNamePlainEnter={handleNamePlainEnter}
+            hostId={selectedRepoExecutionHostId}
             projectId={selectedProjectId ?? selectedRepoProjectId}
-            repoId={repoId}
-            executionHostId={selectedRepoExecutionHostId}
           />
         )}
         <NewWorkspaceComposerAgentSection
