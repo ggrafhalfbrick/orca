@@ -29,6 +29,7 @@ import { NewWorkspaceComposerAgentSection } from './NewWorkspaceComposerAgentSec
 import { NewWorkspaceComposerAgentDraftSlot } from './NewWorkspaceComposerAgentDraftSlot'
 import { NewWorkspaceComposerFooter } from './NewWorkspaceComposerFooter'
 import { NewWorkspaceComposerNameSection } from './NewWorkspaceComposerNameSection'
+import { ComposerMemberBaseBranchesSection } from '../branch-selection/ComposerMemberBaseBranchesSection'
 import { NewWorkspaceComposerProjectSection } from './NewWorkspaceComposerProjectSection'
 import {
   EMPTY_EPHEMERAL_VM_RECIPES,
@@ -342,6 +343,14 @@ export default function NewWorkspaceComposerCard(
         )}
         {startsInExisting ? null : (
           <PerforceCopyComposerOption repoId={props.repoId} hostId={selectedRepoExecutionHostId} />
+        )}
+        {startsInExisting ? null : (
+          <ComposerMemberBaseBranchesSection
+            key={selectedProjectId ?? selectedRepoProjectId ?? repoId}
+            projectId={selectedProjectId ?? selectedRepoProjectId}
+            repoId={repoId}
+            executionHostId={selectedRepoExecutionHostId}
+          />
         )}
         <NewWorkspaceComposerAgentSection
           {...props}
