@@ -18,7 +18,7 @@ import {
 import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-creation-request'
 import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
 import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
-import { resolvePerforceCopyComposerChoice } from '@/components/perforce-copies/perforce-copy-composer-choice'
+import { p4CopyChoice } from './quick-creation-perforce-copy'
 
 export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
   const {
@@ -191,10 +191,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       }
       const request = buildQuickCreationRequest({
         repoId,
-        perforceCopy: await resolvePerforceCopyComposerChoice(
-          repoId,
-          workspaceRunContext?.hostId ?? selectedRepoExecutionHostId
-        ),
+        perforceCopy: await p4CopyChoice(repoId, workspaceRunContext, selectedRepoExecutionHostId),
         ephemeralVmRecipe,
         indeterminateProgress:
           Boolean(activeEphemeralVmRecipeId) || selectedRepoTarget?.kind === 'environment',
