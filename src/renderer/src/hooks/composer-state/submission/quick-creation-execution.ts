@@ -15,10 +15,9 @@ import {
   clearComposerMemberBaseBranches,
   getComposerMemberBaseBranches
 } from '@/components/new-workspace/branch-selection/composer-member-base-branches-draft'
-import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-creation-request'
+import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-create-perforce-request'
 import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
 import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
-import { p4CopyChoice } from './quick-creation-perforce-copy'
 
 export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
   const {
@@ -188,9 +187,9 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         quickStartup.creationStartup.onLegacyPreparationFailure =
           options?.onLegacyPreparationFailure
       }
-      const request = buildQuickCreationRequest({
+      const request = await buildQuickCreationRequest({
         repoId,
-        perforceCopy: await p4CopyChoice(repoId, workspaceRunContext, selectedRepoExecutionHostId),
+        perforceHostId: workspaceRunContext?.hostId ?? selectedRepoExecutionHostId,
         ephemeralVmRecipe,
         indeterminateProgress:
           Boolean(activeEphemeralVmRecipeId) || selectedRepoTarget?.kind === 'environment',
