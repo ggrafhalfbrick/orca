@@ -79,7 +79,7 @@
     <ul>
       <li><b>Source Control panel for Perforce:</b> default and numbered changelists, files modified but not opened, new files, diffs against <code>#have</code>, shelves, submit, sync, moving files between changelists and AI-drafted changelist descriptions. Read-only files are opened for edit when you save them.</li>
       <li><b>A Perforce copy per agent:</b> Create workspace gives each agent its own copy of the workspace, with its own folder, its own client and, by default, its own stream. You can also start on an existing stream, for example to continue a teammate's work.</li>
-      <li><b>Copies that cost almost nothing:</b> copies are block-cloned on a Windows 11 Dev Drive or cloned on macOS APFS, so an 80 GB Unity workspace takes about 1 GB until files change.</li>
+      <li><b>Copies that cost almost nothing:</b> copies are cloned, not duplicated, on Windows, macOS and Linux (a Dev Drive on Windows 11, APFS on macOS, Btrfs or XFS on Linux), so an 80 GB Unity workspace takes about 1 GB until files change.</li>
       <li><b>Local, SSH or a paired Orca server:</b> <code>p4</code> only needs to be installed where the workspace is.</li>
     </ul>
     <div class="shots">
@@ -109,7 +109,7 @@
     <h2>Install</h2>
     <ol>
       <li>Download <code>orca-windows-setup.exe</code> from the <a href="https://github.com/ggrafhalfbrick/orca/releases/latest">latest release</a> and run it. The installer is unsigned, so the first time Windows SmartScreen warns about an unknown publisher: choose More info, then Run anyway.</li>
-      <li>For Perforce, install the <a href="https://www.perforce.com/downloads/helix-command-line-client-p4">Helix Core command-line client (p4)</a> and sign in with <code>p4 login</code>. Keep workspaces on a Dev Drive for Perforce copies.</li>
+      <li>For Perforce, install the <a href="https://www.perforce.com/downloads/helix-command-line-client-p4">Helix Core command-line client (p4)</a> and sign in with <code>p4 login</code>. For Perforce copies, keep workspaces on a drive that clones files: a Dev Drive (Windows 11), an APFS volume (macOS), or Btrfs or XFS (Linux).</li>
       <li>Orca offers each later release of this build as an in-app update.</li>
     </ol>
     <p class="note">These features are proposed to upstream Orca (<a href="https://github.com/stablyai/orca/pull/26298">Perforce</a>, <a href="https://github.com/stablyai/orca/pull/40557">worktree badges for Unity Launcher</a>). Once they land there, official Orca is the better choice.</p>
