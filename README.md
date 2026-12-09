@@ -1,3 +1,3 @@
 # Screenshots for the Perforce PR
 
-Redacted screenshots referenced from the pull request description. Everything that names a project, workspace, stream, client, file or changelist is blacked out.
+Screenshots referenced from the pull request description. They are component fixtures rendered headlessly with `pnpm fixtures:shot` from the PR's real components, using invented data (project "Demo Game", client `demo-ws-main`, streams under `//Studio`). No real workspace or server is shown.
