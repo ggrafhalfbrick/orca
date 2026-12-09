@@ -14,7 +14,7 @@ Open a folder inside a Perforce client workspace and Orca treats it like a Git p
 
 - **Source Control panel for Perforce:** default and numbered changelists, "Modified, not opened" and new files, diffs against `#have`, shelves, submit, sync, moving files between changelists, and AI-drafted changelist descriptions. Read-only files are opened for edit when you save them, automatically or after asking.
 - **A Perforce copy per agent:** **Create workspace** in a Perforce project gives each agent its own copy of the workspace, the way Git projects get a worktree. A copy has its own folder, its own client and, by default, its own stream. You can also start on a stream that already exists, for example to continue a teammate's work.
-- **Copies that cost almost nothing:** a copy is block-cloned on a Windows 11 Dev Drive (ReFS) or cloned on macOS APFS, so an 80 GB Unity workspace takes about 1 GB of disk until files change.
+- **Copies that cost almost nothing:** on Windows, macOS and Linux a copy is cloned, not duplicated (a Dev Drive on Windows 11, APFS on macOS, Btrfs or XFS on Linux), so an 80 GB Unity workspace takes about 1 GB of disk until files change.
 - **Everywhere Orca runs:** on your computer, over SSH, and on a paired Orca server. `p4` only needs to be installed where the workspace is.
 
 <p>
@@ -44,7 +44,7 @@ Upstream proposal for the plugin feature it needs: [stablyai/orca#40557](https:/
 1. Download `orca-windows-setup.exe` from the [latest release](https://github.com/ggrafhalfbrick/orca/releases/latest) and run it. The installer is unsigned, so Windows SmartScreen warns about an unknown publisher the first time; choose **More info**, then **Run anyway**.
 2. Orca offers each later release of this build as an in-app update. It doesn't switch you to official Orca releases, which would drop these features.
 
-For Perforce, install the [Helix Core command-line client (`p4`)](https://www.perforce.com/downloads/helix-command-line-client-p4) and sign in with `p4 login`. For Perforce copies, keep your workspaces on a Dev Drive (Windows 11) or an APFS volume (macOS).
+For Perforce, install the [Helix Core command-line client (`p4`)](https://www.perforce.com/downloads/helix-command-line-client-p4) and sign in with `p4 login`. For Perforce copies, keep your workspaces on a drive that clones files: a Dev Drive (Windows 11), an APFS volume (macOS), or Btrfs or XFS (Linux).
 
 ## Everything else
 
