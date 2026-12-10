@@ -28,7 +28,6 @@ type NewWorkspaceComposerAgentSectionProps = Pick<
   /** False when the card leaves out the Advanced panel the toggle opens. */
   showAdvancedToggle?: boolean
   setupFailed?: boolean
-  visibleQuickAgents: React.ComponentProps<typeof AgentCombobox>['agents']
   defaultTuiAgent: React.ComponentProps<typeof AgentCombobox>['defaultAgent']
   handleSetDefaultAgent: (
     next: Parameters<NonNullable<React.ComponentProps<typeof AgentCombobox>['onSetDefault']>>[0]
