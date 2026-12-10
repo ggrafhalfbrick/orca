@@ -1,3 +1,4 @@
+import { snapshotPerforceCopyChoices } from '@/components/perforce-copies/perforce-copy-composer-choice'
 import { useCallback } from 'react'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
@@ -160,6 +161,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
           ?.projectId ??
         null
       const snapshottedMemberBaseBranches = getComposerMemberBaseBranches(activeProjectId)
+      const perforceCopyChoices = snapshotPerforceCopyChoices()
 
       setCreating(true)
       const handoff = scheduleComposerCreateHandoff({
@@ -203,7 +205,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
           workspaceNameSeed,
           workspaceRunContext,
           repoId,
-          options,
+          { ...options, perforceCopyChoices },
           handoff,
           snapshottedMemberBaseBranches
         )

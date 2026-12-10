@@ -8,6 +8,7 @@ import type { LinkedPluginTask } from '../../../../../shared/plugins/tasks/plugi
 import type { AgentLaunchChoice } from '@/lib/agent-session/launch/routing/agent-menu-selection'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import type { SetupDecision } from '../../../../../shared/worktree/create-types'
+import type { PerforceCopyComposerChoice } from '@/components/perforce-copies/perforce-copy-composer-choice'
 import '@/components/sidebar/workspace-creation/folder/folder-workspace-source-repos'
 import { toFolderWorkspaceLinkedTask } from '@/components/sidebar/workspace-creation/folder/folder-workspace-source-selection'
 
@@ -66,6 +67,8 @@ export type QuickCreationRequestInput = {
 }
 
 export type QuickSubmitOptions = {
+  /** The Perforce copy choices as the composer showed them at submit (snapshotPerforceCopyChoices). */
+  perforceCopyChoices?: Readonly<Record<string, PerforceCopyComposerChoice>>
   onLegacyPreparationFailure?: (error: unknown) => void
   setupOnly?: boolean
   launchChoice?: AgentLaunchChoice
