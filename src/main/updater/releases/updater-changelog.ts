@@ -1,4 +1,4 @@
-import { net } from 'electron'
+import { mainSessionFetch } from '../../network/main-session-fetch'
 import type { ChangelogData } from '../../../shared/updater/update-status-types'
 import { compareVersions } from './updater-fallback'
 import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
@@ -26,7 +26,6 @@ function hasRichContent(entry: ChangelogEntry): boolean {
   return Boolean(entry.mediaUrl)
 }
 
-// Electron net.fetch honors app proxy/certificate settings and avoids renderer CORS.
 export async function fetchChangelog(
   incomingVersion: string,
   localVersion: string
@@ -35,7 +34,7 @@ export async function fetchChangelog(
   if (UPDATE_RELEASE_REPO !== MAIN_RELEASE_REPO) {
     return null
   }
-  const res = await net.fetch('https://orca.dev/whats-new/changelog.json', {
+  const res = await mainSessionFetch('https://orca.dev/whats-new/changelog.json', {
     signal: AbortSignal.timeout(5000)
   })
   if (!res.ok) {
