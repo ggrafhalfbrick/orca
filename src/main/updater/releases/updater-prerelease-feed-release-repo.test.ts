@@ -9,6 +9,9 @@ const { netFetchMock, netRequestMock } = vi.hoisted(() => ({
 vi.mock('electron', () => ({
   net: { fetch: netFetchMock, request: netRequestMock }
 }))
+vi.mock('../../network/http-client', () => ({
+  getMainHttpClient: () => ({ fetch: netFetchMock, proxySession: () => null })
+}))
 
 // The dot proves the repo is escaped: unescaped, it would also match `example/orcaXfork`.
 const FORK_REPO = 'example/orca.fork'
