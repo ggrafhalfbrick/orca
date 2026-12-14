@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { ActivePluginTaskSource } from '@/store/plugin-task-sources'
 import { i18n } from '../../../i18n/i18n'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 const mocks = vi.hoisted(() => {
   const state: Record<string, unknown> = {}
@@ -51,7 +52,12 @@ async function renderTaskNavButton(): Promise<HTMLDivElement> {
   const root = createRoot(container)
   mountedRoots.push(root)
   await act(async () => {
-    root.render(<SidebarTaskNavButton />)
+    // Why: upstream's provider shortcuts now show tooltips, which the app's root provider serves.
+    root.render(
+      <TooltipProvider>
+        <SidebarTaskNavButton />
+      </TooltipProvider>
+    )
   })
   return container
 }
