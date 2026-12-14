@@ -323,6 +323,7 @@ export default function NewWorkspaceComposerCard(
             onNamePlainEnter={handleNamePlainEnter}
             hostId={selectedRepoExecutionHostId}
             projectId={selectedProjectId ?? selectedRepoProjectId}
+            ephemeralVmRecipeId={props.selectedEphemeralVmRecipeId}
           />
         )}
         <NewWorkspaceComposerAgentSection

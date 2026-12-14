@@ -11,12 +11,14 @@ type NewWorkspaceComposerCreateFieldsProps = React.ComponentProps<
 > & {
   hostId: React.ComponentProps<typeof PerforceCopyComposerOption>['hostId']
   projectId: string | null | undefined
+  ephemeralVmRecipeId: string | null | undefined
 }
 
 /** Fields only a new workspace has: its name, a Perforce copy and the members' base branches. */
 export function NewWorkspaceComposerCreateFields({
   hostId,
   projectId,
+  ephemeralVmRecipeId,
   ...props
 }: NewWorkspaceComposerCreateFieldsProps): React.JSX.Element {
   return (
@@ -24,7 +26,8 @@ export function NewWorkspaceComposerCreateFields({
       <NewWorkspaceComposerNameSection {...props} />
       <PerforceCopyComposerOption repoId={props.repoId} hostId={hostId} />
       <ComposerMemberBaseBranchesSection
-        key={projectId ?? props.repoId}
+        key={JSON.stringify([projectId, props.repoId, hostId, ephemeralVmRecipeId])}
+        isVm={Boolean(ephemeralVmRecipeId)}
         projectId={projectId}
         repoId={props.repoId}
         executionHostId={hostId}
