@@ -6,23 +6,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import NewWorkspaceComposerCard from './NewWorkspaceComposerCard'
 import type { NewWorkspaceProjectOption } from '@/lib/workspace/creation/new-workspace-project-options'
 
-vi.mock('@/store', () => ({
-  useAppStore: Object.assign(
-    (selector: (state: unknown) => unknown) =>
-      selector({
-        closeModal: vi.fn(),
-        openModal: vi.fn(),
-        openSettingsPage: vi.fn(),
-        openSettingsTarget: vi.fn(),
-        setRuntimeEnvironmentStatus: vi.fn(),
-        activeModal: 'none',
-        settings: { defaultTuiAgent: null, disabledTuiAgents: [] },
-        updateSettings: vi.fn(),
-        projects: [],
-        repos: []
-      }),
-    { getState: () => ({ setRuntimeEnvironmentStatus: vi.fn() }) }
-  )
+// Why a real store: upstream's composer reads fields through useAppStoreKey, which needs getState.
+vi.mock('@/store', async () => ({
+  useAppStore: (await import('zustand')).create(() => ({
+    closeModal: vi.fn(),
+    openModal: vi.fn(),
+    openSettingsPage: vi.fn(),
+    openSettingsTarget: vi.fn(),
+    setRuntimeEnvironmentStatus: vi.fn(),
+    activeModal: 'none',
+    settings: { defaultTuiAgent: null, disabledTuiAgents: [] },
+    updateSettings: vi.fn(),
+    projects: [],
+    repos: []
+  }))
 }))
 
 vi.mock('@/components/contextual-tours/use-contextual-tour', () => ({

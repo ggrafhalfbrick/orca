@@ -14,8 +14,9 @@ const mocks = vi.hoisted(() => {
   return { state, sources, openTaskPage: vi.fn() }
 })
 
-vi.mock('@/store', () => ({
-  useAppStore: (selector: (state: Record<string, unknown>) => unknown) => selector(mocks.state)
+// Why a real store: upstream's button reads fields through useAppStoreKey, which needs getState.
+vi.mock('@/store', async () => ({
+  useAppStore: (await import('zustand')).create(() => mocks.state)
 }))
 
 vi.mock('@/store/repos/use-repository-catalog', () => ({
@@ -80,7 +81,8 @@ describe('SidebarTaskNavButton plugin task source shortcuts', () => {
     vi.clearAllMocks()
     await i18n.changeLanguage('en')
     mocks.sources = []
-    mocks.state = {
+    // Why in place: the mocked store holds this object as its state.
+    Object.assign(mocks.state, {
       settings: getDefaultSettings('/tmp'),
       repos: [],
       activeView: 'worktrees',
@@ -95,7 +97,7 @@ describe('SidebarTaskNavButton plugin task source shortcuts', () => {
       checkLinearConnection: vi.fn(),
       prefetchWorkItems: vi.fn(),
       activeRepoId: null
-    }
+    })
   })
 
   it('adds a shortcut beside the built-in ones that opens Tasks on that plugin list', async () => {
