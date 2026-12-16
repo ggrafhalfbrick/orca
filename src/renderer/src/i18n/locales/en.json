@@ -15956,11 +15956,6 @@
           "machines": "Machines",
           "machinesDescription": "Choose which machines can notify you here. Each paired server includes work routed through it."
         },
-        "PluginSettingsSection": {
-          "default": "Default: {{value0}}",
-          "title": "Settings",
-          "loading": "Loading…"
-        },
         "SettingsHostScopePicker": {
           "label": "Host",
           "unavailable": "{{value0}} (unavailable)",
