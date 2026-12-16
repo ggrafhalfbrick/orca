@@ -79,6 +79,8 @@ function cardElement(overrides: Partial<CardProps>): React.JSX.Element {
   return (
     <NewWorkspaceComposerCard
       quickAgent={null}
+      defaultTuiAgent={null}
+      onSetDefaultAgent={() => {}}
       onQuickAgentChange={() => {}}
       eligibleRepos={[]}
       repoId="repo-a"
