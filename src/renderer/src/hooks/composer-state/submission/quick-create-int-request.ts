@@ -10,17 +10,10 @@ export type { QuickSubmitOptions }
 
 /** The quick-create request, with the Perforce copy choices and plugin task the submit carries. */
 export function buildQuickCreationRequest(
-  input: Omit<
-    Parameters<typeof buildPerforceRequest>[0],
-    'perforceCopyChoices' | 'linkedPluginTask'
-  > & {
-    submitOptions: QuickSubmitOptions | undefined
-  }
+  input: Omit<Parameters<typeof buildPerforceRequest>[0], 'linkedPluginTask'>
 ): ReturnType<typeof buildPerforceRequest> {
-  const { submitOptions, ...rest } = input
   return buildPerforceRequest({
-    ...rest,
-    perforceCopyChoices: submitOptions?.perforceCopyChoices,
-    linkedPluginTask: submitOptions?.linkedPluginTask
+    ...input,
+    linkedPluginTask: input.submitOptions?.linkedPluginTask
   })
 }
