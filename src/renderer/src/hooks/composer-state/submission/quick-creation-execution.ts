@@ -1,5 +1,6 @@
 import type { QuickCreationExecutionInput } from '../composer-model'
 
+import { resolveQuickCreateLinkedWorkItemPrompt } from '@/lib/work-items/linked-work-item-context'
 import { useCallback } from 'react'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
@@ -9,14 +10,21 @@ import { settleComposerSubmit } from '@/lib/workspace/creation/composer-submit-c
 import { runBackgroundWorktreeCreation } from '@/lib/workspace/creation/worktree-creation-flow'
 import type { ComposerCreateHandoff } from '@/lib/workspace/creation/composer-create-handoff'
 import { translate } from '@/i18n/i18n'
-import { prepareQuickComposerStartup, resolveQuickCreatePromptForAgent } from './quick-startup-plan'
+import { loadChunkWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import {
   clearComposerMemberBaseBranches,
   getComposerMemberDraft
 } from '@/components/new-workspace/branch-selection/composer-member-base-branches-draft'
-import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-create-int-request'
+import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-creation-request'
 import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
 import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
+
+// Startup planning loads on Create; a failed load reports like any create error.
+const loadQuickStartupPlan = () =>
+  loadChunkWithRetry(() => import('./quick-startup-plan'), {
+    reloadKey: 'quick-startup-plan',
+    canRecover: () => false
+  })
 
 export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
   const {
@@ -104,7 +112,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       const promptLinkedWorkItem = agent === null ? null : submitLinkedWorkItem
 
       const { prompt: quickPrompt, draftPrompt: quickDraftPrompt } =
-        resolveQuickCreatePromptForAgent(promptLinkedWorkItem, trimmedNote, agent, options)
+        resolveQuickCreateLinkedWorkItemPrompt(promptLinkedWorkItem, trimmedNote)
 
       const startupPolicySettlement = await settleComposerSubmit(
         persistSetupAgentStartupPolicy(),
@@ -159,6 +167,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
           }))
       const structuredLaunch = agentLaunchRoute === 'structured-native-chat'
 
+      const { prepareQuickComposerStartup } = await loadQuickStartupPlan()
       const quickStartup = await prepareQuickComposerStartup({
         agent,
         linkedWorkItem: submitLinkedWorkItem,
@@ -173,8 +182,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         route: agentLaunchRoute,
         launchInputs: options?.launchInputs,
         legacyLaunchInputs: options?.legacyLaunchInputs,
-        ephemeralVm: Boolean(ephemeralVmRecipe),
-        pluginTask: options
+        ephemeralVm: Boolean(ephemeralVmRecipe)
       })
 
       if (isSubmissionCancelled()) {
@@ -184,10 +192,8 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         quickStartup.creationStartup.onLegacyPreparationFailure =
           options?.onLegacyPreparationFailure
       }
-      const request = await buildQuickCreationRequest({
+      const request = buildQuickCreationRequest({
         repoId,
-        perforceHostId: workspaceRunContext?.hostId ?? selectedRepoExecutionHostId,
-        submitOptions: options,
         ephemeralVmRecipe,
         indeterminateProgress:
           Boolean(activeEphemeralVmRecipeId) || selectedRepoTarget?.kind === 'environment',
