@@ -1,5 +1,5 @@
 import React, { useId, useMemo } from 'react'
-import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import {
   Select,
   SelectContent,
@@ -33,7 +33,7 @@ export function NewWorkspaceComposerExistingWorkspaceField({
 }: NewWorkspaceComposerExistingWorkspaceFieldProps): React.JSX.Element {
   const labelId = useId()
   const helpId = useId()
-  const worktreesByRepo = useAppStore((s) => s.worktreesByRepo)
+  const worktreesByRepo = useAppStoreKey('worktreesByRepo')
   const candidates = useMemo(
     () => getComposerWorktreeCandidates(worktreesByRepo, { repoId, executionHostId }),
     [executionHostId, repoId, worktreesByRepo]

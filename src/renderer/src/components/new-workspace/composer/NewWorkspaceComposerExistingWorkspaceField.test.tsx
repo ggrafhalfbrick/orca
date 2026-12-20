@@ -13,8 +13,8 @@ vi.mock('@/i18n/i18n', () => ({
   translate: (_key: string, fallback: string) => fallback
 }))
 
-vi.mock('@/store', () => ({
-  useAppStore: (selector: (state: typeof storeState) => unknown) => selector(storeState)
+vi.mock('@/store/use-app-store-keys', () => ({
+  useAppStoreKey: (key: keyof FakeStoreState) => storeState[key]
 }))
 
 // Radix Select needs pointer and layout APIs the test DOM lacks; a native select keeps its contract.
