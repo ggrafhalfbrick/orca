@@ -343,8 +343,7 @@ export function getCreationProgressLabel(
   entry: Pick<
     PendingWorktreeCreation,
     'status' | 'phase' | 'indeterminate' | 'request' | 'checkoutProgress' | 'environmentCheck'
-  > &
-    Pick<PendingWorktreeCreation, 'progressDetail'>,
+  >,
   t: Translate = translate
 ): string {
   const checkout = getVisibleCheckoutProgress(entry)
@@ -362,9 +361,6 @@ export function getCreationProgressLabel(
     return entry.environmentCheck
       ? t('auto.lib.pendingWorktreeCreation.checkingVmEnvironment', 'Checking VM environment…')
       : t('auto.lib.pendingWorktreeCreation.provisioningVm', 'Provisioning VM…')
-  }
-  if (entry.progressDetail && entry.phase === 'creating') {
-    return entry.progressDetail
   }
   if (entry.indeterminate) {
     return t('auto.lib.pendingWorktreeCreation.settingUpWorkspace', 'Setting up your workspace…')
