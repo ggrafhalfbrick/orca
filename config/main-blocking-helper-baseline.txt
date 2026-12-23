@@ -947,6 +947,7 @@
 2 src/main/pi/rpc/launch/rpc-launch-resolution.ts
 1 src/main/plugins/appearance/plugin-appearance-service.ts
 1 src/main/plugins/bootstrap/plugin-bundled-bootstrap.ts
+1 src/main/plugins/bootstrap/plugin-extra-bundled-bootstrap.ts # installBundledPlugin, as plugin-bundled-bootstrap.ts above: once per changed extra bundled plugin at startup
 1 src/main/plugins/catalog/plugin-marketplace-installer.ts
 2 src/main/plugins/cli/plugin-cli-install-candidates.ts
 5 src/main/plugins/development/plugin-dev-watcher.ts
