@@ -25,7 +25,7 @@ import type {
   WorkspaceRunContext
 } from '../../../../../shared/work-items/task-source-context'
 import type { AgentLaunchRoute } from '@/lib/agent-session/launch/routing/agent-launch-routing'
-import type { PluginTaskCreationRequestFields } from './plugin-task-creation-fields'
+import type { IntCreationRequestFields, IntPendingCreationFields } from './int-creation-fields'
 import type { AgentLaunchSurface } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -39,7 +39,7 @@ export type WorktreeCreationPhase = 'preparing' | 'provisioning-vm' | 'fetching'
 export type WorktreeCreationProgressMode = 'stepped' | 'indeterminate'
 
 /** Session-only creation intent, including script checks and compatibility planning retained for Retry. */
-export type WorktreeCreationRequest = PluginTaskCreationRequestFields & {
+export type WorktreeCreationRequest = IntCreationRequestFields & {
   repoId: string
   /** Execution owner retained after script preparation, including retries. */
   executionHostId?: ExecutionHostId
@@ -72,8 +72,6 @@ export type WorktreeCreationRequest = PluginTaskCreationRequestFields & {
   nameWasGenerated?: boolean
   displayName?: string
   displayNameKind?: 'generated' | 'user'
-  /** "Use worktree" in a Perforce folder project: make the workspace a Perforce copy. */
-  perforceCopy?: CreateWorktreeArgs['perforceCopy']
   baseBranch?: string
   compareBaseRef?: string
   setupDecision: SetupDecision
@@ -177,7 +175,7 @@ export type PendingCreationChatLaunchPick = {
 }
 
 /** Session-only creation status drives sidebar/panel and vanishes on reload; completed worktrees reconcile normally. request owns display fields and retry intent so they cannot drift. */
-export type PendingWorktreeCreation = {
+export type PendingWorktreeCreation = IntPendingCreationFields & {
   creationId: string
   /** Resolved before checkout publication so passive activation can defer its initial surface. */
   worktreeId?: string
@@ -192,8 +190,6 @@ export type PendingWorktreeCreation = {
   /** What the user can do about `error`, shown under it in the creation panel. */
   errorHelp?: string
   provisioningLog?: string
-  /** A step within the current phase reported by main (a Perforce copy's stages). */
-  progressDetail?: string
   /** VM creates: the provisioned VM's environment checks, run before the workspace is created. */
   environmentCheck?: PendingVmEnvironmentCheck
   // Local git checkout meter; absent when git emits none or creation runs over SSH/runtime.
