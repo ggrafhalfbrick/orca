@@ -955,7 +955,6 @@
 3 src/main/pi/managed-extensions/titlebar-extension-service.ts
 2 src/main/pi/rpc/launch/rpc-launch-resolution.ts
 1 src/main/plugins/appearance/plugin-appearance-service.ts
-1 src/main/plugins/bootstrap/plugin-extra-bundled-bootstrap.ts # installBundledPlugin, as plugin-bundled-bootstrap.ts above: once per changed extra bundled plugin at startup
 5 src/main/plugins/development/plugin-dev-watcher.ts
 1 src/main/plugins/panels/frame-serving/plugin-frame-module-transform.ts
 1 src/main/plugins/panels/plugin-frame-protocol.ts
