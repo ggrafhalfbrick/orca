@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import NewWorkspaceComposerCard from './NewWorkspaceComposerCard'
 import type { NewWorkspaceProjectOption } from '@/lib/workspace/creation/new-workspace-project-options'
+import { PendingWorkspaceEmojiShortcodes } from '@/lib/workspace/display/pending-workspace-emoji-shortcodes'
 
 // Why a real store: upstream's composer reads fields through useAppStoreKey, which needs getState.
 vi.mock('@/store', async () => ({
@@ -92,6 +93,7 @@ function cardElement(overrides: Partial<CardProps>): React.JSX.Element {
       primaryActionLabel="Create worktree"
       name=""
       onNameValueChange={() => {}}
+      pendingEmojiShortcodes={new PendingWorkspaceEmojiShortcodes()}
       onSmartGitHubItemSelect={() => {}}
       onSmartGitLabItemSelect={() => {}}
       onSmartBranchSelect={() => {}}
