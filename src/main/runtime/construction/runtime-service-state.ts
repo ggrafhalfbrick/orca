@@ -8,7 +8,7 @@ import { RuntimeOrchestrationSenderNames } from '../orchestration/mailbox/sender
 import { isStructuredWorkerHandle } from '../../../shared/orchestration/workers/structured-worker-handle'
 import { ORCA_SESSION_ADDRESS_PREFIX } from '../../../shared/agent-session/identity/orca-session-address-prefix'
 import { resolveStructuredWorkerAuthority } from '../orchestration/terminal-authority/structured-sessions/structured-worker-authority'
-import { RuntimeWorkspaceCatalog } from '../workspaces/catalog/runtime-workspace-catalog'
+import { RuntimeWorkspaceCatalogWithCopyAdoption } from '../workspaces/perforce-copy-selector-adoption'
 import * as LazyTerminalIo from './lazy-runtime-terminal-io'
 import type { LegacyWorkerTerminalRecoveryPlan } from '../orchestration/terminal-authority/release/orchestration-legacy-worker-terminal-recovery'
 import type { TerminalWorkerRestartResume } from '../orchestration/workers/restart-resume/terminal-worker-restart-resume'
@@ -45,7 +45,7 @@ import { readIssuedTerminalHandlesFromIdentity } from '../terminal/identity/term
 import { coordinatorMailboxDeps } from '../orchestration/workers/turn-stops/worker-coordinator-mailbox-deps'
 import { RecentPtyOutputs } from '../terminal/output/recent-pty-outputs'
 
-export abstract class OrcaRuntimeWithStopRequestedPtyIds extends RuntimeWorkspaceCatalog {
+export abstract class OrcaRuntimeWithStopRequestedPtyIds extends RuntimeWorkspaceCatalogWithCopyAdoption {
   abstract readonly sleptAgents: SleptAgentPanes
   protected abstract readonly sleptLeafHandles: SleptLeafHandles
   protected readonly stopRequestedPtyIds = new Set<string>()
