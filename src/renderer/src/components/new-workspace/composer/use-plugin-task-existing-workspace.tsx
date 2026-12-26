@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { translate } from '@/i18n/i18n'
-import type { UseComposerStateOptions, UseComposerStateResult } from '@/hooks/useComposerState'
+import type { UseComposerStateResult } from '@/hooks/useComposerState'
+import type { ComposerStateInput } from '@/hooks/composer-state/workspace-target/composer-target-store'
 import { startTaskInExistingWorkspace } from '@/lib/plugin-task-existing-workspace-start'
 import { sessionOptionsForAgent } from '@/lib/plugin-task-session-options'
 import { NewWorkspaceComposerExistingWorkspaceField } from './NewWorkspaceComposerExistingWorkspaceField'
@@ -10,7 +11,7 @@ import { usePluginTaskComposerState, type PluginTaskLaunch } from './use-plugin-
  *  project's existing workspaces instead of a new one. */
 export function usePluginTaskWorkspaceComposerState(
   data: PluginTaskLaunch,
-  options: UseComposerStateOptions
+  options: ComposerStateInput
 ): ReturnType<typeof usePluginTaskComposerState> {
   const state = usePluginTaskComposerState(data, options)
   const { cardProps, submitQuick } = state
