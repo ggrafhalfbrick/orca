@@ -1,11 +1,11 @@
-import { isExtraBundledPluginIdentity } from '../../../shared/plugins/plugin-extra-bundles'
-import type { PluginInstallSource } from '../../../shared/plugins/installation/plugin-install-lockfile'
+import { isExtraBundledPluginIdentity } from '#shared/plugins/plugin-extra-bundles'
+import type { PluginInstallSource } from '#shared/plugins/installation/plugin-install-lockfile'
 import {
   isOfficialMarketplaceGitSource,
   isOfficialOrganizationGitSource,
   hasOfficialPluginPublisher,
   isReservedPluginIdentity
-} from '../../../shared/plugins/catalog/plugin-marketplace'
+} from '#shared/plugins/catalog/plugin-marketplace'
 
 export function pluginInstallTrustError(
   pluginKey: string,
