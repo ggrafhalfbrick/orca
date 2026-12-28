@@ -108,9 +108,7 @@ export function UpdateCardStateContent({
         recovery={linuxPackageRecovery.recovery}
         diagnostic={linuxPackageRecovery.diagnostic}
         releaseUrl={
-          isLocalBuild
-            ? undefined
-            : getUpdateReleaseNotesUrl(linuxPackageRecovery.recovery.version)
+          isLocalBuild ? undefined : getUpdateReleaseNotesUrl(linuxPackageRecovery.recovery.version)
         }
         onClose={onCollapse}
       />

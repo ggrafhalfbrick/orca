@@ -31,7 +31,7 @@ import { restoreAgentSettingsInvoker } from '@/components/agent/restore-agent-se
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { useComposerHostedAddProject } from '../new-workspace/project-selection/use-composer-hosted-add-project'
 import type { useComposerState } from '@/hooks/useComposerState'
-import { usePluginTaskComposerState } from '@/components/new-workspace/composer/use-plugin-task-launch'
+import { usePluginTaskWorkspaceComposerState } from '@/components/new-workspace/composer/use-plugin-task-existing-workspace'
 import type { ComposerSubmitOutcome } from '@/hooks/composer-state/workspace-target/composer-target-store'
 import {
   composerAgentSetupAvailable,
@@ -217,7 +217,7 @@ export function NewWorkspaceComposerBody(props: ComposerBodyProps): React.JSX.El
   const { modalData, onClose, isSubmissionCancelled, isInFront, renderPage, taskBox } = props
   const t = useTranslate()
   const [preparingWorkspace, setPreparingWorkspace] = useState(!taskBox)
-  const composer = usePluginTaskComposerState(modalData, {
+  const composer = usePluginTaskWorkspaceComposerState(modalData, {
     preparingWorkspace,
     initialName: modalData.prefilledName ?? '',
     initialNote: modalData.recovery?.note ?? modalData.resumed?.choices?.note,

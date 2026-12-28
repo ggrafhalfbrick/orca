@@ -176,9 +176,7 @@ async function getReleaseAssetReadiness(
   }
   const isRelativeAsset = !/^https?:\/\//i.test(assetName)
   const isGitHubReleaseAsset =
-    forceManualRedirect ||
-    isRelativeAsset ||
-    releaseRepoUrls.assetUrl.test(assetName)
+    forceManualRedirect || isRelativeAsset || releaseRepoUrls.assetUrl.test(assetName)
   const pathname = isRelativeAsset ? manifestAssetPathname(assetName) : assetName
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, pathname.split('/').findLast(Boolean) ?? pathname)

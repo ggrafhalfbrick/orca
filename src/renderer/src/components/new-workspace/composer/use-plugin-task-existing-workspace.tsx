@@ -50,7 +50,7 @@ export function usePluginTaskWorkspaceComposerState(
         ...(sessionOptions ? { sessionOptions } : {})
       })
       if (started) {
-        onCreated?.()
+        onCreated?.('elsewhere')
       }
     },
     [
