@@ -1,5 +1,5 @@
 import { mainSessionFetch } from '../../network/main-session-fetch'
-import type { ChangelogData } from '../../../shared/updater/update-status-types'
+import type { ChangelogData } from '#shared/updater/update-status-types'
 import { compareVersions } from './updater-fallback'
 import { MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
 import { UPDATE_RELEASE_REPO } from '../update-release-repo'
