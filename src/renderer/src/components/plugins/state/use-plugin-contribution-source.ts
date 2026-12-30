@@ -55,7 +55,8 @@ function useInstalledPluginContributionSource(
       statusBarItems: statusBarItemTitles(plugin.statusBarItems),
       mcpServers: plugin.mcpServers ?? [],
       taskSources: plugin.taskSources?.map((source) => source.title) ?? [],
-      worktreeBadges: plugin.worktreeBadges?.map((badge) => badge.title) ?? []
+      worktreeBadges: plugin.worktreeBadges?.map((badge) => badge.title) ?? [],
+      chatApps: plugin.chatApps?.map((chatApp) => chatApp.name) ?? []
     }
   }, [plugin, appThemes, terminalThemes, iconThemes, syntaxes, languagePacks, failures])
 }

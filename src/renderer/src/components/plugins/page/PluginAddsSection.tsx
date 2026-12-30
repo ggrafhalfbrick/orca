@@ -15,6 +15,7 @@ import {
   Highlighter,
   Languages,
   ListTodo,
+  MessageSquare,
   Palette,
   PanelBottom,
   PanelRight,
@@ -107,6 +108,7 @@ const CONTRIBUTION_ICON: Record<PluginContributionKind, React.ReactNode> = {
   customEditors: <PenTool />,
   vmRecipes: <Server />,
   mcpServers: <Plug />,
+  chatApps: <MessageSquare />,
   newFiles: <FilePlus />,
   statusBarItems: <PanelBottom />,
   taskSources: <ListTodo />,
@@ -279,6 +281,7 @@ function useContributionRowActions(
       case 'customEditors':
       case 'vmRecipes':
       case 'mcpServers':
+      case 'chatApps':
       case 'statusBarItems':
       case 'taskSources':
       case 'worktreeBadges':
