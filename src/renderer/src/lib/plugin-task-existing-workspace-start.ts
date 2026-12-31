@@ -9,10 +9,9 @@ import { createNonSecureContextUuid } from '../../../shared/identifiers/non-secu
 import { persistCreatedWorkspacePluginTaskLink } from '@/lib/plugin-task-workspace-link'
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import type { LinkedPluginTask } from '../../../shared/plugins/tasks/plugin-task-link'
-import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 
 type StartTaskInExistingWorkspaceArgs = {
-  agent: TuiAgent | null
+  agent: string | null
   worktreeId: string
   prompt: string
   link?: LinkedPluginTask
