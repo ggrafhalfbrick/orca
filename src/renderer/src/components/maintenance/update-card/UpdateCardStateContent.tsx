@@ -5,8 +5,8 @@ import type {
   DelayedUpdate,
   LinuxPackageInstallRecovery,
   UpdateStatus
-} from '../../../../../shared/updater/update-status-types'
-import { isDelayedUpdatePending } from '../../../../../shared/updater/update-delay'
+} from '#shared/updater/update-status-types'
+import { isDelayedUpdatePending } from '#shared/updater/update-delay'
 import { getUpdateReleaseNotesUrl } from '@/lib/update-release-notes-url'
 import { UpdateErrorCardContent, type UpdateErrorCardModel } from './UpdateErrorCardContent'
 import { LinuxPackageInstallRecoveryCard } from './LinuxPackageInstallRecoveryCard'
