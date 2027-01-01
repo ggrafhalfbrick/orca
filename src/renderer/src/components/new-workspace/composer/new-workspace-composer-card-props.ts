@@ -100,7 +100,7 @@ export type NewWorkspaceComposerCardProps = {
   projectOptions?: NewWorkspaceProjectOption[]
   selectedProjectId?: string | null
   selectedRepoIsGit: boolean
-  onRepoChange: (value: string) => void
+  onRepoChange: (value: string, hostId?: ExecutionHostId) => void
   onProjectChange: (value: string) => void
   projectHostSetupOptions?: ProjectHostSetupOption[]
   selectedProjectHostSetupId?: string | null
@@ -151,6 +151,7 @@ export type NewWorkspaceComposerCardProps = {
   onOpenJiraSettings?: () => void
   smartNameSelection: SmartWorkspaceNameSelection | null
   onClearSmartNameSelection: () => void
+  githubNumberChoice?: SmartWorkspaceNameFieldProps['githubNumberChoice']
   reuseEligibleBranch?: string | null
   canReuseSelectedBranch: boolean
   reuseSelectedBranch: boolean
